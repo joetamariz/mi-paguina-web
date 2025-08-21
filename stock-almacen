@@ -1,0 +1,81 @@
+import React from "react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input";
+
+export default function MockupWebApp() { return ( <div className="min-h-screen bg-gray-100 p-8 grid grid-cols-2 gap-8"> {/* Módulo Administrador */} <Card className="shadow-xl rounded-2xl border border-blue-300"> <CardContent className="p-6"> <h2 className="text-xl font-bold text-blue-600 mb-4">Módulo Administrador</h2> <div className="space-y-4"> <div> <p className="font-semibold">Login</p> <Input placeholder="Usuario" className="mb-2" /> <Input placeholder="Contraseña" type="password" /> <Button className="mt-2 w-full">Ingresar</Button> </div>
+
+<div>
+          <p className="font-semibold">Subir Base de Datos (Excel)</p>
+          <Input type="file" accept=".xlsx,.csv" />
+          <Button className="mt-2 w-full">Subir Archivo</Button>
+        </div>
+
+        <div>
+          <p className="font-semibold text-gray-700">Mensajes del Sistema</p>
+          <div className="bg-gray-200 text-sm p-2 rounded-md">
+            Aquí aparecerán los mensajes de validación, errores o confirmaciones.
+          </div>
+        </div>
+
+        <div>
+          <p className="font-semibold text-gray-700">Historial de Cargas</p>
+          <table className="w-full text-sm border border-gray-300 rounded-md">
+            <thead className="bg-blue-100">
+              <tr>
+                <th className="border px-2">Fecha</th>
+                <th className="border px-2">Archivo</th>
+                <th className="border px-2">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="border px-2">20/08/2025</td>
+                <td className="border px-2">stock_semana1.xlsx</td>
+                <td className="border px-2 text-green-600">Correcto</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+
+  {/* Módulo Visualizador */}
+  <Card className="shadow-xl rounded-2xl border border-green-300">
+    <CardContent className="p-6">
+      <h2 className="text-xl font-bold text-green-600 mb-4">Módulo Visualizador</h2>
+      <div className="space-y-4">
+        <div>
+          <p className="font-semibold">Buscar Material</p>
+          <Input placeholder="Digite código o texto del material" />
+        </div>
+
+        <div>
+          <p className="font-semibold text-gray-700">Resultados</p>
+          <ul className="bg-gray-100 p-2 rounded-md text-sm">
+            <li>AX23B5 - Rodaje de acero 30mm</li>
+            <li>AX23B6 - Rodaje de bronce 40mm</li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-semibold text-gray-700">Detalle Seleccionado</p>
+          <div className="bg-white border rounded-md p-3 shadow-sm">
+            <p><b>Centro:</b> Lima</p>
+            <p><b>Almacén:</b> Principal</p>
+            <p><b>Material (Código):</b> AX23B5</p>
+            <p><b>Texto:</b> Rodaje de acero 30mm</p>
+            <p><b>Cantidad:</b> 50</p>
+            <p><b>Unidad de Medida:</b> UN</p>
+            <p><b>Lote:</b> L-12345</p>
+            <p><b>Proyecto:</b> Planta Norte</p>
+          </div>
+        </div>
+
+        <div>
+          <Button className="bg-green-600 text-white w-full">Exportar / Imprimir</Button>
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+</div>
+
+); }
